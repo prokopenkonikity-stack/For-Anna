@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Только один вопрос 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff6fa5, #ffcce6);
+  overflow: hidden;
+  color: white;
+}
+
+h1 {
+  margin-top: 120px;
+  font-size: 42px;
+}
+
+button {
+  padding: 30px 80px;
+  font-size: 32px;
+  margin: 25px;
+  cursor: pointer;
+  border: none;
+  border-radius: 20px;
+  transition: transform 0.3s;
+}
+
+#yesBtn {
+  background: #ff007f;
+  color: white;
+}
+
+#noBtn {
+  background: #eee;
+  color: #333;
+}
+
+.heart {
+  position: fixed;
+  font-size: 24px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); }
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Пойдёшь со мной на свидание? 💘</h1>
+
+<button id="yesBtn" onclick="yes()">ДА 💖</button>
+<button id="noBtn" onclick="no()">Нет</button>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b54f0.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let yesScale = 1;
+let noScale = 1;
+
+function yes() {
+  document.getElementById("music").play();
+  document.body.innerHTML = `
+  <h1 style="margin-top:150px; font-size:60px;">
+  ОНА СКАЗАЛА ДА 😍💘<br>
+  Это лучший день!
+  </h1>`;
+  megaHearts();
+}
+
+function no() {
+  yesScale += 0.5;
+  noScale -= 0.25;
+
+  document.getElementById("yesBtn").style.transform = `scale(${yesScale})`;
+  document.getElementById("noBtn").style.transform = `scale(${noScale})`;
+
+  if (noScale <= 0.2) {
+    document.getElementById("noBtn").style.display = "none";
+  }
+}
+
+function heart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = ["💖","💘","💕","❤️"][Math.floor(Math.random()*4)];
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (20 + Math.random() * 40) + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 4000);
+}
+
+setInterval(heart, 250);
+
+function megaHearts() {
+  for (let i = 0; i < 200; i++) {
+    setTimeout(heart, i * 15);
+  }
+}
+</script>
+
+</body>
+</html>
